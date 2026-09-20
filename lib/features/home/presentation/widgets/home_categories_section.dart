@@ -6,11 +6,14 @@ import 'package:greeno_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:greeno_app/features/home/presentation/cubit/home_state.dart';
 import 'package:greeno_app/features/home/presentation/widgets/category_item.dart';
 
+import '../../../../l10n/app_localizations.dart';
+
 class HomeCategoriesSection extends StatelessWidget {
   const HomeCategoriesSection({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<HomeCubit,HomeState>(
         builder: (context,state){
           if (state is! HomeLoaded) {
@@ -27,12 +30,12 @@ class HomeCategoriesSection extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Categories',
+                    l10n.categories,
                     style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
                   ),
                   TextButton(
                     onPressed: () {},
-                    child: const Text('See All'),
+                    child: Text(l10n.seeAll),
                   ),
                 ],
               ),

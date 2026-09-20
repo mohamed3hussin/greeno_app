@@ -5,15 +5,17 @@ import 'package:greeno_app/features/favorite/presentation/cubit/favorite_cubit.d
 import 'package:greeno_app/features/favorite/presentation/widget/favorite_item_widget.dart';
 
 import '../../../../core/constants/app_images.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class FavoritePage extends StatelessWidget {
   const FavoritePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Favorites'),
+        title: Text(l10n.favorites),
       ),
       body: BlocBuilder<FavoriteCubit,FavoriteState>(
           builder: (context,state){

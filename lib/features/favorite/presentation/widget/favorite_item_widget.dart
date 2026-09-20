@@ -63,13 +63,13 @@ class FavoriteItemWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    product.name,
+                  Text(Localizations.localeOf(context).languageCode == 'en'
+                    ?product.nameEn : product.nameAr,
                     style: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8.h,),
-                  Text(
-                    product.description,
+                  Text(Localizations.localeOf(context).languageCode == 'en'
+                    ?product.descriptionEn : product.descriptionAr,
                     style: AppTextStyles.hint.copyWith(color: Colors.grey[500]),
                   ),
                 ],

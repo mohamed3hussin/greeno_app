@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:greeno_app/core/routes/route_names.dart';
 
 import '../../../../core/assets_date/iconBroken.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class MoreOptionSection extends StatelessWidget {
   const MoreOptionSection({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       elevation: 1,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
@@ -20,7 +24,7 @@ class MoreOptionSection extends StatelessWidget {
         children: [
           MoreOptionItem(
               icon: IconBroken.Location,
-              title: 'Addresses',
+              title: l10n.addresses,
               onTap: (){},
               iconColor: AppColors.primary,
               titleColor: AppColors.textPrimary,
@@ -35,7 +39,7 @@ class MoreOptionSection extends StatelessWidget {
           ),
           MoreOptionItem(
             icon: Icons.credit_card,
-            title: 'Payment Method',
+            title: l10n.paymentMethod,
             onTap: (){},
             iconColor: AppColors.primary,
             titleColor: AppColors.textPrimary,
@@ -50,7 +54,7 @@ class MoreOptionSection extends StatelessWidget {
           ),
           MoreOptionItem(
             icon: IconBroken.Heart,
-            title: 'Favorites',
+            title: l10n.favorites,
             onTap: (){},
             iconColor: AppColors.primary,
             titleColor: AppColors.textPrimary,
@@ -65,7 +69,7 @@ class MoreOptionSection extends StatelessWidget {
           ),
           MoreOptionItem(
             icon: IconBroken.Discount,
-            title: 'Coupons',
+            title: l10n.coupons,
             onTap: (){},
             iconColor: AppColors.primary,
             titleColor: AppColors.textPrimary,
@@ -80,7 +84,7 @@ class MoreOptionSection extends StatelessWidget {
           ),
           MoreOptionItem(
             icon: IconBroken.Notification,
-            title: 'Notification',
+            title: l10n.notification,
             onTap: (){},
             iconColor: AppColors.primary,
             titleColor: AppColors.textPrimary,
@@ -95,7 +99,7 @@ class MoreOptionSection extends StatelessWidget {
           ),
           MoreOptionItem(
             icon: Icons.headset_mic_outlined,
-            title: 'Help & Support',
+            title: l10n.help,
             onTap: (){},
             iconColor: AppColors.primary,
             titleColor: AppColors.textPrimary,
@@ -110,8 +114,10 @@ class MoreOptionSection extends StatelessWidget {
           ),
           MoreOptionItem(
             icon: IconBroken.Setting,
-            title: 'Setting',
-            onTap: (){},
+            title: l10n.setting,
+            onTap: (){
+              context.push(RouteNames.setting);
+            },
             iconColor: AppColors.primary,
             titleColor: AppColors.textPrimary,
             logout: false,
@@ -125,7 +131,7 @@ class MoreOptionSection extends StatelessWidget {
           ),
           MoreOptionItem(
             icon: IconBroken.Logout,
-            title: 'Sign Out',
+            title: l10n.signOut,
             onTap: (){},
             iconColor: Colors.red,
             titleColor: Colors.red,

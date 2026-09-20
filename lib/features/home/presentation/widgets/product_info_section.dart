@@ -4,6 +4,8 @@ import 'package:greeno_app/core/theme/app_colors.dart';
 import 'package:greeno_app/core/theme/app_text_styles.dart';
 import 'package:greeno_app/features/home/domain/entities/product_entity.dart';
 
+import '../../../../l10n/app_localizations.dart';
+
 class ProductInfoSection extends StatelessWidget {
   const ProductInfoSection({
     super.key,
@@ -12,11 +14,12 @@ class ProductInfoSection extends StatelessWidget {
   final ProductEntity product;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          product.name,
+        Text(Localizations.localeOf(context).languageCode == 'en'
+          ?product.nameEn : product.nameAr,
           style: AppTextStyles.title.copyWith(fontWeight: FontWeight.w700),
         ),
         SizedBox(height: 8.h,),
@@ -69,7 +72,7 @@ class ProductInfoSection extends StatelessWidget {
               ),
             SizedBox(width: 60.w,),
             Text(
-              '1 Kilo',
+              l10n.kilo,
               style: AppTextStyles.body.copyWith(
                 fontWeight: FontWeight.w600
               ),
@@ -78,14 +81,14 @@ class ProductInfoSection extends StatelessWidget {
         ),
         SizedBox(height: 22.h,),
         Text(
-          'Description',
+          l10n.description,
           style: AppTextStyles.body.copyWith(
             fontWeight: FontWeight.w600,
           ),
         ),
         SizedBox(height: 8.h,),
-        Text(
-          product.description,
+        Text(Localizations.localeOf(context).languageCode == 'en'
+          ?product.descriptionEn : product.descriptionAr,
           style: AppTextStyles.body.copyWith(
             color: AppColors.textSecondary,
             height: 1.5,

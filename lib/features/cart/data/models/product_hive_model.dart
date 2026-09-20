@@ -7,47 +7,54 @@ part 'product_hive_model.g.dart';
 
 @HiveType(typeId: 0)
 class ProductHiveModel {
-
   @HiveField(0)
   final String id;
 
   @HiveField(1)
-  final String name;
+  final String nameEn;
 
   @HiveField(2)
-  final String description;
+  final String nameAr;
 
   @HiveField(3)
-  final double price;
+  final String descriptionEn;
 
   @HiveField(4)
-  final double? discountPrice;
+  final String descriptionAr;
 
   @HiveField(5)
-  final List<String> images;
+  final double price;
 
   @HiveField(6)
-  final String categoryId;
+  final double? discountPrice;
 
   @HiveField(7)
-  final int stock;
+  final List<String> images;
 
   @HiveField(8)
-  final bool isPopular;
+  final String categoryId;
 
   @HiveField(9)
-  final bool isAvailable;
+  final int stock;
 
   @HiveField(10)
-  final DateTime createdAt;
+  final bool isPopular;
 
   @HiveField(11)
+  final bool isAvailable;
+
+  @HiveField(12)
+  final DateTime createdAt;
+
+  @HiveField(13)
   final DateTime updatedAt;
 
   const ProductHiveModel({
     required this.id,
-    required this.name,
-    required this.description,
+    required this.nameEn,
+    required this.nameAr,
+    required this.descriptionEn,
+    required this.descriptionAr,
     required this.price,
     this.discountPrice,
     required this.images,
@@ -62,8 +69,10 @@ class ProductHiveModel {
   factory ProductHiveModel.fromProductModel(ProductModel model) {
     return ProductHiveModel(
       id: model.id,
-      name: model.name,
-      description: model.description,
+      nameEn: model.nameEn,
+      nameAr: model.nameAr,
+      descriptionEn: model.descriptionEn,
+      descriptionAr: model.descriptionAr,
       price: model.price,
       discountPrice: model.discountPrice,
       images: model.images,
@@ -75,11 +84,14 @@ class ProductHiveModel {
       updatedAt: model.updatedAt,
     );
   }
+
   ProductEntity toEntity() {
     return ProductEntity(
       id: id,
-      name: name,
-      description: description,
+      nameEn: nameEn,
+      nameAr: nameAr,
+      descriptionEn: descriptionEn,
+      descriptionAr: descriptionAr,
       price: price,
       discountPrice: discountPrice,
       images: images,

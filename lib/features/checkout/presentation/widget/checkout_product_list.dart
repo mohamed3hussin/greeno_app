@@ -4,6 +4,7 @@ import 'package:greeno_app/core/theme/app_text_styles.dart';
 import 'package:greeno_app/features/cart/domain/entities/cart_item_entity.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class CheckoutProductList extends StatelessWidget {
   const CheckoutProductList({
@@ -13,6 +14,7 @@ class CheckoutProductList extends StatelessWidget {
   final List<CartItemEntity> items;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       elevation: 1.5,
       shape: RoundedRectangleBorder(
@@ -24,7 +26,7 @@ class CheckoutProductList extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'your order',
+                l10n.yourOrder,
                 style: AppTextStyles.title,
               ),
               SizedBox(height: 16.h,),
@@ -41,7 +43,7 @@ class CheckoutProductList extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                item.product.name,
+                                item.product.nameEn,
                                 style: AppTextStyles.body.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),

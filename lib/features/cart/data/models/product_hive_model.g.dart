@@ -18,47 +18,53 @@ class ProductHiveModelAdapter extends TypeAdapter<ProductHiveModel> {
     };
     return ProductHiveModel(
       id: fields[0] as String,
-      name: fields[1] as String,
-      description: fields[2] as String,
-      price: fields[3] as double,
-      discountPrice: fields[4] as double?,
-      images: (fields[5] as List).cast<String>(),
-      categoryId: fields[6] as String,
-      stock: fields[7] as int,
-      isPopular: fields[8] as bool,
-      isAvailable: fields[9] as bool,
-      createdAt: fields[10] as DateTime,
-      updatedAt: fields[11] as DateTime,
+      nameEn: fields[1] as String,
+      nameAr: fields[2] as String,
+      descriptionEn: fields[3] as String,
+      descriptionAr: fields[4] as String,
+      price: fields[5] as double,
+      discountPrice: fields[6] as double?,
+      images: (fields[7] as List).cast<String>(),
+      categoryId: fields[8] as String,
+      stock: fields[9] as int,
+      isPopular: fields[10] as bool,
+      isAvailable: fields[11] as bool,
+      createdAt: fields[12] as DateTime,
+      updatedAt: fields[13] as DateTime,
     );
   }
 
   @override
   void write(BinaryWriter writer, ProductHiveModel obj) {
     writer
-      ..writeByte(12)
+      ..writeByte(14)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
-      ..write(obj.name)
+      ..write(obj.nameEn)
       ..writeByte(2)
-      ..write(obj.description)
+      ..write(obj.nameAr)
       ..writeByte(3)
-      ..write(obj.price)
+      ..write(obj.descriptionEn)
       ..writeByte(4)
-      ..write(obj.discountPrice)
+      ..write(obj.descriptionAr)
       ..writeByte(5)
-      ..write(obj.images)
+      ..write(obj.price)
       ..writeByte(6)
-      ..write(obj.categoryId)
+      ..write(obj.discountPrice)
       ..writeByte(7)
-      ..write(obj.stock)
+      ..write(obj.images)
       ..writeByte(8)
-      ..write(obj.isPopular)
+      ..write(obj.categoryId)
       ..writeByte(9)
-      ..write(obj.isAvailable)
+      ..write(obj.stock)
       ..writeByte(10)
-      ..write(obj.createdAt)
+      ..write(obj.isPopular)
       ..writeByte(11)
+      ..write(obj.isAvailable)
+      ..writeByte(12)
+      ..write(obj.createdAt)
+      ..writeByte(13)
       ..write(obj.updatedAt);
   }
 

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/assets_date/iconBroken.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'home_icon_button.dart';
 
 class HomeSearchBar extends StatelessWidget {
@@ -11,6 +12,7 @@ class HomeSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       height: 56.h,
       decoration: BoxDecoration(
@@ -32,7 +34,7 @@ class HomeSearchBar extends StatelessWidget {
             child: TextField(
               cursorColor: AppColors.primary,
               decoration: InputDecoration(
-                hintText: 'Search fruits, vegetables...',
+                hintText: l10n.search,
                 hintStyle: AppTextStyles.body.copyWith(
                   color: AppColors.textSecondary,
                 ),

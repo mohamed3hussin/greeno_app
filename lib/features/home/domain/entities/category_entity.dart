@@ -2,12 +2,14 @@ import 'package:equatable/equatable.dart';
 
 class CategoryEntity extends Equatable {
   final String id;
-  final String name;
+  final String nameEn;
+  final String nameAr;
   final String image;
 
   const CategoryEntity({
     required this.id,
-    required this.name,
+    required this.nameEn,
+    required this.nameAr,
     required this.image,
   });
 
@@ -15,7 +17,8 @@ class CategoryEntity extends Equatable {
 
   List<Object?> get props => [
     id,
-    name,
+    nameEn,
+    nameAr,
     image,
   ];
 

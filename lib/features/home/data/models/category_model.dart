@@ -3,14 +3,16 @@ import 'package:greeno_app/features/home/domain/entities/category_entity.dart';
 class CategoryModel extends CategoryEntity {
   const CategoryModel({
     required super.id,
-    required super.name,
+    required super.nameEn,
+    required super.nameAr,
     required super.image,
   });
 
   factory CategoryModel.fromJson(Map<String,dynamic> json, String id){
     return CategoryModel(
         id: id,
-        name: json['name'] as String,
+        nameEn: json['nameEn'] as String,
+        nameAr: json['nameAr'] as String,
         image: json['image'] as String,
     );
   }
@@ -18,7 +20,8 @@ class CategoryModel extends CategoryEntity {
   Map<String,dynamic> toJson(){
     return{
       'id':id,
-      'name':name,
+      'nameEn':nameEn,
+      'nameAr':nameAr,
       'image':image,
     };
 
@@ -27,7 +30,8 @@ class CategoryModel extends CategoryEntity {
   factory CategoryModel.fromEntity(CategoryEntity entity){
     return CategoryModel(
         id: entity.id,
-        name: entity.name,
+        nameEn: entity.nameEn,
+        nameAr: entity.nameAr,
         image: entity.image,
     );
   }

@@ -4,6 +4,7 @@ import 'package:greeno_app/core/assets_date/iconBroken.dart';
 import 'package:greeno_app/core/theme/app_text_styles.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class MyOrderSection extends StatelessWidget {
   const MyOrderSection({
@@ -13,6 +14,7 @@ class MyOrderSection extends StatelessWidget {
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: onTap,
       child: Card(
@@ -40,14 +42,14 @@ class MyOrderSection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'My Orders',
+                      l10n.orders,
                       style: AppTextStyles.body.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     SizedBox(height: 8.h,),
                     Text(
-                      'view your orders and track them',
+                      l10n.viewOrders,
                       style: AppTextStyles.hint,
                     ),
                   ],

@@ -10,6 +10,7 @@ import 'package:greeno_app/features/cart/presentation/widget/cart_item_widget.da
 import 'package:greeno_app/features/cart/presentation/widget/order_summary_widget.dart';
 
 import '../../../../core/routes/route_names.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({
@@ -19,9 +20,10 @@ class CartPage extends StatelessWidget {
   final UserEntity user;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Cart'),
+        title: Text(l10n.cart),
       ),
       body: BlocBuilder<CartCubit,CartState>(
           builder: (context,state){
@@ -68,7 +70,7 @@ class CartPage extends StatelessWidget {
                                     builder: (_) => AlertDialog(
                                       title: const Text("Remove Product"),
                                       content: Text(
-                                        "Remove ${item.product.name} from cart?",
+                                        "Remove ${item.product.nameEn} from cart?",
                                       ),
                                       actions: [
                                         TextButton(
@@ -98,7 +100,7 @@ class CartPage extends StatelessWidget {
 
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text("${removedItem.product.name} removed"),
+                                      content: Text("${removedItem.product.nameEn} removed"),
                                       action: SnackBarAction(
                                         label: "UNDO",
                                         onPressed: () {
@@ -126,7 +128,7 @@ class CartPage extends StatelessWidget {
                     children: [
                       OrderSummaryWidget(subtotal: state.subtotal,),
                       SizedBox(height: 16.h,),
-                      PrimaryButton(text: 'Proceed to Checkout', onPressed: (){
+                      PrimaryButton(text: l10n.proceed, onPressed: (){
                         context.push(
                           RouteNames.checkout,
                           extra: {

@@ -14,5 +14,6 @@ abstract class RouteNames {
   static const String selectDeliveryAddress = '/select_delivery_address';
   static const String myOrders = '/my_orders';
   static const String orderDetails = '/order_details';
+  static const String setting = '/setting';
 
 }

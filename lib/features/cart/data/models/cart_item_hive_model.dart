@@ -23,8 +23,10 @@ class CartItemHiveModel {
     return CartItemHiveModel(
       product: ProductHiveModel(
         id: entity.product.id,
-        name: entity.product.name,
-        description: entity.product.description,
+        nameEn: entity.product.nameEn,
+        nameAr: entity.product.nameAr,
+        descriptionEn: entity.product.descriptionEn,
+        descriptionAr: entity.product.descriptionAr,
         price: entity.product.price,
         discountPrice: entity.product.discountPrice,
         images: entity.product.images,

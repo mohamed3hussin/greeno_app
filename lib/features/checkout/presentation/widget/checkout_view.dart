@@ -11,6 +11,7 @@ import 'package:greeno_app/features/checkout/presentation/cubit/checkout_state.d
 import 'package:greeno_app/features/checkout/presentation/widget/checkout_address_card.dart';
 import 'package:greeno_app/features/checkout/presentation/widget/checkout_product_list.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../cubit/checkout_cubit.dart';
 import 'checkout_order_summary.dart';
 import 'checkout_payment_method.dart';
@@ -36,6 +37,7 @@ class _CheckoutViewState extends State<CheckoutView> {
   }
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocConsumer<CheckoutCubit,CheckoutState>(
         listener: (context,state){
           if(state is CheckoutSuccess){
@@ -64,7 +66,7 @@ class _CheckoutViewState extends State<CheckoutView> {
           );
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Checkout'),
+              title: Text(l10n.checkout),
             ),
             body: SafeArea(
               child: Padding(
@@ -108,7 +110,7 @@ class _CheckoutViewState extends State<CheckoutView> {
                       ),
                       SizedBox(height: 16.h,),
                       PrimaryButton(
-                          text: 'Place Order',
+                          text: l10n.placeOrder,
                           isLoading: state is CheckoutLoading,
                           onPressed: (){
                             context.read<CheckoutCubit>().placeOrder(

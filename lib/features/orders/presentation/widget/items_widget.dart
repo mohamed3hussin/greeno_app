@@ -33,7 +33,7 @@ class ItemsWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                item.product.name,
+                item.product.nameEn,
                 style: AppTextStyles.body.copyWith(
                   fontWeight: FontWeight.bold,
                 ),

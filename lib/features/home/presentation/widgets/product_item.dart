@@ -92,13 +92,13 @@ class ProductItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    product.name,
+                  Text(Localizations.localeOf(context).languageCode == 'en'
+                    ?product.nameEn : product.nameAr,
                     style: AppTextStyles.label,
                   ),
                   SizedBox(height: 4.h,),
-                  Text(
-                    product.description,
+                  Text(Localizations.localeOf(context).languageCode == 'en'
+                    ?product.descriptionEn : product.descriptionAr,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.hint,

@@ -6,6 +6,7 @@ import 'package:greeno_app/features/profile/presentation/pages/profile_page.dart
 
 import '../../../../core/assets_date/iconBroken.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/entities/user_entity.dart';
 import '../../../home/presentation/pages/home_page.dart';
 import '../cubit/navigation_cubit.dart';
@@ -18,6 +19,7 @@ class NavigationView extends StatelessWidget {
   final UserEntity user;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<NavigationCubit, NavigationState>(
       builder: (context, state) {
 
@@ -41,26 +43,26 @@ class NavigationView extends StatelessWidget {
             type: BottomNavigationBarType.fixed,
             selectedItemColor: AppColors.primary,
             unselectedItemColor: AppColors.textSecondary,
-            items: const [
+            items: [
 
               BottomNavigationBarItem(
                 icon: Icon(IconBroken.Home),
-                label: 'Home',
+                label: l10n.home,
               ),
 
               BottomNavigationBarItem(
                 icon: Icon(IconBroken.Heart),
-                label: 'Favorite',
+                label: l10n.favorites,
               ),
 
               BottomNavigationBarItem(
                 icon: Icon(IconBroken.Bag),
-                label: 'Cart',
+                label: l10n.cart,
               ),
 
               BottomNavigationBarItem(
                 icon: Icon(IconBroken.Profile),
-                label: 'Profile',
+                label: l10n.profile,
               ),
             ],
           ),

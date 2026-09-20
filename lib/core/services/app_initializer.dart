@@ -19,6 +19,7 @@ class AppInitializer {
     Hive.registerAdapter(FavoriteItemHiveModelAdapter());
     await Hive.openBox<CartItemHiveModel>('cartBox');
     await Hive.openBox<FavoriteItemHiveModel>('favoriteBox');
+    await Hive.openBox('settingsBox');
     await setupDependencies();
   }
 }

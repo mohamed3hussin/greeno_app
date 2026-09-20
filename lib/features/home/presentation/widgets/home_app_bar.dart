@@ -10,6 +10,7 @@ import 'package:greeno_app/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:greeno_app/features/home/presentation/widgets/home_icon_button.dart';
 
 import '../../../../core/routes/route_names.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../navigation/presentation/cubit/navigation_cubit.dart';
 
 class HomeAppBar extends StatelessWidget {
@@ -21,6 +22,7 @@ class HomeAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<CartCubit,CartState>(
       builder: (BuildContext context, CartState state) {
         final items = state.items.length;
@@ -36,7 +38,7 @@ class HomeAppBar extends StatelessWidget {
                 SizedBox(width: 6.w,),
                 Expanded(
                   child: Text(
-                    'Deliver to',
+                    l10n.deliverTo,
                     style: AppTextStyles.body.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600
@@ -98,7 +100,7 @@ class HomeAppBar extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  'Good Morning',
+                  l10n.goodMorning,
                   style: AppTextStyles.body,
                 ),
                 SizedBox(width: 2.w,),

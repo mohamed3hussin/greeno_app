@@ -4,6 +4,7 @@ import 'package:greeno_app/core/assets_date/iconBroken.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/entities/address_entity.dart';
 
 class CheckoutAddressCard extends StatelessWidget {
@@ -18,6 +19,7 @@ class CheckoutAddressCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       elevation: 1,
       shape: RoundedRectangleBorder(
@@ -40,7 +42,7 @@ class CheckoutAddressCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Delivery Address",
+                    l10n.deliveryAddress,
                     style: AppTextStyles.label.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -74,7 +76,7 @@ class CheckoutAddressCard extends StatelessWidget {
 
             TextButton(
               onPressed: onChange,
-              child: const Text("Change"),
+              child: Text(l10n.change),
             ),
           ],
         ),

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class OrderSummaryWidget extends StatelessWidget {
   const OrderSummaryWidget({
@@ -17,7 +18,7 @@ class OrderSummaryWidget extends StatelessWidget {
     const delivery = 30.0;
 
     final total = subtotal + delivery;
-
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       color: Colors.white,
       elevation: 1,
@@ -30,21 +31,21 @@ class OrderSummaryWidget extends StatelessWidget {
           children: [
 
             _buildRow(
-              title: 'Subtotal',
+              title: l10n.subtotal,
               value: '${subtotal.toStringAsFixed(2)} EGP',
             ),
 
             SizedBox(height: 12.h),
 
             _buildRow(
-              title: 'Delivery',
+              title: l10n.delivery,
               value: '${delivery.toStringAsFixed(2)} EGP',
             ),
 
             Divider(height: 30.h),
 
             _buildRow(
-              title: 'Total',
+              title: l10n.total,
               value: '${total.toStringAsFixed(2)} EGP',
               isBold: true,
             ),
@@ -65,7 +66,7 @@ class OrderSummaryWidget extends StatelessWidget {
         Text(
           title,
           style: isBold
-              ? AppTextStyles.button
+              ? AppTextStyles.title
               : AppTextStyles.body,
         ),
 

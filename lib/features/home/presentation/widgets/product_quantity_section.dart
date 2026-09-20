@@ -7,17 +7,20 @@ import 'package:greeno_app/core/theme/app_text_styles.dart';
 import 'package:greeno_app/features/home/presentation/cubit/product_quantity_cubit.dart';
 import 'package:greeno_app/features/home/presentation/widgets/home_icon_button.dart';
 
+import '../../../../l10n/app_localizations.dart';
+
 class ProductQuantitySection extends StatelessWidget {
   const ProductQuantitySection({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<ProductQuantityCubit,ProductQuantityState>(
         builder: (context,state){
           return Row(
             children: [
               Text(
-                'Quantity',
+                l10n.quantity,
                 style: AppTextStyles.body.copyWith(
                   fontWeight: FontWeight.w600,
                 ),

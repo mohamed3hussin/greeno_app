@@ -6,6 +6,8 @@ import 'package:greeno_app/features/auth/domain/entities/user_entity.dart';
 import 'package:greeno_app/features/home/presentation/widgets/home_icon_button.dart';
 import 'package:greeno_app/features/profile/presentation/widget/profile_view.dart';
 
+import '../../../../l10n/app_localizations.dart';
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({
     super.key,
@@ -14,11 +16,12 @@ class ProfilePage extends StatelessWidget {
   final UserEntity user;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         title: Padding(
           padding: EdgeInsets.only(left: 8.w),
-          child: Text('Profile'),
+          child: Text(l10n.profile),
         ),
         centerTitle: false,
         actions: [

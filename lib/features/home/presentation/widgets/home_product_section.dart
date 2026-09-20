@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:greeno_app/features/home/presentation/widgets/product_item.dart';
 
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../cubit/home_cubit.dart';
 import '../cubit/home_state.dart';
 
@@ -12,6 +13,7 @@ class HomeProductSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<HomeCubit,HomeState>(
         builder: (context,state){
           if (state is! HomeLoaded) {
@@ -28,12 +30,12 @@ class HomeProductSection extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Popular Products',
+                    l10n.popularProducts,
                     style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
                   ),
                   TextButton(
                     onPressed: () {},
-                    child: const Text('See All'),
+                    child: Text(l10n.seeAll),
                   ),
                 ],
               ),

@@ -18,6 +18,7 @@ import 'package:greeno_app/features/home/presentation/pages/product_details_page
 import 'package:greeno_app/features/navigation/presentation/pages/navigation_page.dart';
 import 'package:greeno_app/features/orders/presentation/pages/order_details_page.dart';
 import 'package:greeno_app/features/orders/presentation/pages/orders_page.dart';
+import 'package:greeno_app/features/settings/presentation/pages/setting_page.dart';
 
 import '../../features/auth/domain/entities/register_data_entity.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
@@ -156,6 +157,12 @@ class AppRouter {
               ),
             );
           },
+        ),
+        GoRoute(
+            path: RouteNames.setting,
+            builder: (context,state){
+              return SettingPage();
+            }
         ),
 
       ],

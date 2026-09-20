@@ -62,13 +62,13 @@ class CartItemWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        item.product.name,
+                      Text(Localizations.localeOf(context).languageCode == 'en'
+                        ?item.product.nameEn : item.product.nameAr,
                         style: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
                       ),
                       SizedBox(height: 6.h,),
-                      Text(
-                        item.product.description,
+                      Text(Localizations.localeOf(context).languageCode == 'en'
+                        ?item.product.descriptionEn : item.product.descriptionAr,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.hint.copyWith(color: Colors.grey[500]),

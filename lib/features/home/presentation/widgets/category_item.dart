@@ -4,6 +4,7 @@ import 'package:greeno_app/core/theme/app_text_styles.dart';
 import 'package:greeno_app/features/home/domain/entities/category_entity.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class CategoryItem extends StatelessWidget {
   const CategoryItem({
@@ -38,8 +39,8 @@ class CategoryItem extends StatelessWidget {
               ),
             ),
             SizedBox(height: 4.h,),
-            Text(
-              category.name,
+            Text(Localizations.localeOf(context).languageCode == 'en'
+              ?category.nameEn : category.nameAr,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

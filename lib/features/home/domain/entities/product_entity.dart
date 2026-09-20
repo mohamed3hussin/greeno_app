@@ -2,8 +2,11 @@ import 'package:equatable/equatable.dart';
 
 class ProductEntity extends Equatable {
   final String id;
-  final String name;
-  final String description;
+  final String nameEn;
+  final String nameAr;
+
+  final String descriptionEn;
+  final String descriptionAr;
 
   final double price;
   final double? discountPrice;
@@ -22,8 +25,10 @@ class ProductEntity extends Equatable {
 
  const ProductEntity({
    required this.id,
-   required this.name,
-   required this.description,
+   required this.nameEn,
+   required this.nameAr,
+   required this.descriptionEn,
+   required this.descriptionAr,
    required this.price,
    this.discountPrice,
    required this.images,
@@ -39,8 +44,10 @@ class ProductEntity extends Equatable {
   // TODO: implement props
   List<Object?> get props => [
     id,
-    name,
-    description,
+    nameEn,
+    nameAr,
+    descriptionEn,
+    descriptionAr,
     price,
     discountPrice,
     images,

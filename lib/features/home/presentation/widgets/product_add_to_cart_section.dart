@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/product_entity.dart';
 import '../cubit/product_quantity_cubit.dart';
 
@@ -17,6 +18,7 @@ class ProductAddToCartSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<ProductQuantityCubit, ProductQuantityState>(
       builder: (context, state) {
         final quantity = state.quantity;
@@ -38,7 +40,7 @@ class ProductAddToCartSection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Total Price',
+                      l10n.total,
                       style: AppTextStyles.hint,
                     ),
 
@@ -64,8 +66,8 @@ class ProductAddToCartSection extends StatelessWidget {
                     onPressed: () {
 
                     },
-                    child: const Text(
-                      'Add To Cart',
+                    child: Text(
+                      l10n.addToCart,
                     ),
                   ),
                 ),

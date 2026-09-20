@@ -4,8 +4,10 @@ import 'package:greeno_app/features/home/domain/entities/product_entity.dart';
 class ProductModel extends ProductEntity {
   const ProductModel({
     required super.id,
-    required super.name,
-    required super.description,
+    required super.nameEn,
+    required super.nameAr,
+    required super.descriptionEn,
+    required super.descriptionAr,
     required super.price,
     super.discountPrice,
     required super.images,
@@ -20,8 +22,10 @@ class ProductModel extends ProductEntity {
   factory ProductModel.fromEntity(ProductEntity entity){
     return ProductModel(
         id: entity.id,
-        name: entity.name,
-        description: entity.description,
+        nameEn: entity.nameEn,
+        nameAr: entity.nameAr,
+        descriptionEn: entity.descriptionEn,
+        descriptionAr: entity.descriptionAr,
         price: entity.price,
         discountPrice: entity.discountPrice,
         images: entity.images,
@@ -37,8 +41,10 @@ class ProductModel extends ProductEntity {
   factory ProductModel.fromJson(Map<String,dynamic>json, String id){
     return ProductModel(
         id: id,
-        name: json['name'] as String,
-        description: json['description'] as String,
+        nameEn: json['nameEn'] as String,
+        nameAr: json['nameAr'] as String,
+        descriptionEn: json['descriptionEn'] as String,
+        descriptionAr: json['descriptionAr'] as String,
         price: (json['price'] as num).toDouble(),
         discountPrice: json['discountPrice'] != null
           ? (json['discountPrice'] as num).toDouble()
@@ -55,8 +61,10 @@ class ProductModel extends ProductEntity {
   Map<String,dynamic> toJson(){
     return{
       'id':id,
-      'name':name,
-      'description':description,
+      'nameEn':nameEn,
+      'nameAr':nameAr,
+      'descriptionEn':descriptionEn,
+      'descriptionAr':descriptionAr,
       'price':price,
       'discountPrice':discountPrice,
       'images':images,
