@@ -21,7 +21,7 @@ class ProfileView extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            ProfileHeader(onTap: (){}, user: user),
+            ProfileHeader(onTap: (){context.push(RouteNames.editProfile);}, user: user),
             SizedBox(height: 20.h,),
             MyOrderSection(onTap: (){
               context.push(

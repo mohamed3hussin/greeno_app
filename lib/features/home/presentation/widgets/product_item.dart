@@ -15,10 +15,11 @@ import '../../../cart/presentation/cubit/cart_cubit.dart';
 class ProductItem extends StatelessWidget {
   const ProductItem({
     super.key,
-    required this.product
+    required this.product,
+    this.width
   });
   final ProductEntity product;
-
+  final double? width;
   @override
   Widget build(BuildContext context) {
     final isFavorite = context.watch<FavoriteCubit>().isFavorite(product);
@@ -27,7 +28,7 @@ class ProductItem extends StatelessWidget {
         context.push(RouteNames.product, extra: product);
       },
       child: Container(
-        width: 200.w,
+        width: width?? 200.w,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18.r),

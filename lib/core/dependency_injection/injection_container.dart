@@ -24,6 +24,7 @@ import 'package:greeno_app/features/orders/domain/repositories/order_repository.
 import 'package:greeno_app/features/orders/domain/usecases/cancel_order_usecase.dart';
 import 'package:greeno_app/features/orders/domain/usecases/get_orders_use_case.dart';
 import 'package:greeno_app/features/orders/presentation/cubit/orders_cubit.dart';
+import 'package:greeno_app/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:greeno_app/features/splash/data/data_sources/splash_remote_data_source.dart';
 import 'package:greeno_app/features/splash/data/data_sources/splash_remote_data_source_impl.dart';
 import 'package:greeno_app/features/splash/data/repositories/splash_repository_impl.dart';
@@ -53,7 +54,14 @@ import '../../features/home/domain/usecases/get_categories_use_case.dart';
 import '../../features/home/domain/usecases/get_products_use_case.dart';
 import '../../features/home/presentation/cubit/home_cubit.dart';
 import '../../features/home/presentation/cubit/product_quantity_cubit.dart';
+import '../../features/profile/data/datasource/profile_remote_data_source.dart';
+import '../../features/profile/data/datasource/profile_remote_data_source_impl.dart';
+import '../../features/profile/data/repository/profile_repository_impl.dart';
+import '../../features/profile/domain/repository/profile_repository.dart';
+import '../../features/profile/domain/usecases/update_profile_use_case.dart';
+import '../../features/profile/domain/usecases/upload_profile_image_use_case.dart';
 import '../../features/splash/domain/usecases/get_current_user_use_case.dart';
+import '../constants/cloudinary_config.dart';
 final sl = GetIt.instance;
 
 Future<void> setupDependencies()async{
@@ -232,4 +240,38 @@ Future<void> setupDependencies()async{
   sl.registerFactory(
       () => OrdersCubit(ordersUseCase: sl(),cancelOrderUseCase: sl())
   );
+
+  sl.registerLazySingleton<ProfileRemoteDataSource>(
+        () => ProfileRemoteDataSourceImpl(
+      firestore: sl(),
+      cloudName: CloudinaryConfig.cloudName,
+      uploadPreset: CloudinaryConfig.uploadPreset,
+    ),
+  );
+
+  sl.registerLazySingleton<ProfileRepository>(
+        () => ProfileRepositoryImpl(
+      remoteDataSource: sl(),
+    ),
+  );
+
+  sl.registerLazySingleton(
+        () => UpdateProfileUseCase(
+      repository: sl(),
+    ),
+  );
+
+  sl.registerLazySingleton(
+        () => UploadProfileImageUseCase(
+      repository: sl(),
+    ),
+  );
+
+  sl.registerFactory<ProfileCubit>(
+      () => ProfileCubit(
+          updateProfileUseCase: sl(),
+          uploadProfileImageUseCase: sl(),
+      ),
+  );
+
 }

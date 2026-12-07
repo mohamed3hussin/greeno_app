@@ -5,6 +5,8 @@ import 'package:greeno_app/core/theme/app_colors.dart';
 import 'package:greeno_app/core/theme/app_text_styles.dart';
 import 'package:greeno_app/features/checkout/domain/entities/order_entity.dart';
 
+import '../../../../l10n/app_localizations.dart';
+
 class OrderStatusTimeline extends StatelessWidget {
   const OrderStatusTimeline({
     super.key,
@@ -13,6 +15,7 @@ class OrderStatusTimeline extends StatelessWidget {
   final OrderEntity order;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       elevation: 1,
       color: Colors.white,
@@ -22,28 +25,28 @@ class OrderStatusTimeline extends StatelessWidget {
         child: Column(
           children: [
             _buildStatusItem(
-              title: 'Order Placed',
+              title: l10n.orderPlaced,
               isCompleted: isStepCompleted(
-                  order.status,
-                  OrderStatus.pending,
+                order.status,
+                OrderStatus.pending,
               ),
             ),
             _buildStatusItem(
-              title: 'Confirmed',
+              title: l10n.confirmed,
               isCompleted: isStepCompleted(
                 order.status,
                 OrderStatus.confirmed,
               ),
             ),
             _buildStatusItem(
-              title: 'Shipping',
+              title: l10n.shipping,
               isCompleted: isStepCompleted(
                 order.status,
                 OrderStatus.shipping,
               ),
             ),
             _buildStatusItem(
-              title: 'Delivered',
+              title: l10n.delivered,
               isCompleted: isStepCompleted(
                 order.status,
                 OrderStatus.delivered,

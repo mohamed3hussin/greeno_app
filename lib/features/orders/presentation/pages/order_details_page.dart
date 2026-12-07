@@ -13,6 +13,7 @@ import 'package:greeno_app/features/orders/presentation/widget/payment_section.d
 
 import '../../../../core/constants/order_status.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../cubit/orders_cubit.dart';
 
 class OrderDetailsPage extends StatelessWidget {
@@ -25,6 +26,7 @@ class OrderDetailsPage extends StatelessWidget {
   final OrderEntity order;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<OrdersCubit,OrdersState>(
       builder: (context,state){
         OrderEntity currentOrder = order;
@@ -38,7 +40,7 @@ class OrderDetailsPage extends StatelessWidget {
         }
         return Scaffold(
           appBar: AppBar(
-            title: Text('Order Details'),
+            title: Text(l10n.orderDetails),
           ),
           body: SingleChildScrollView(
             child: Padding(
@@ -47,7 +49,7 @@ class OrderDetailsPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Order #${order.id.substring(0, 8)}',
+                    '${l10n.order} #${order.id.substring(0, 8)}',
                     style: AppTextStyles.body.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -77,16 +79,14 @@ class OrderDetailsPage extends StatelessWidget {
                                 context: context,
                                 builder: (context){
                                   return AlertDialog(
-                                    title: const Text('Cansel Order'),
-                                    content: const Text(
-                                      'Are you sure you want to cancel this order?',
-                                    ),
+                                    title: Text(l10n.cancelOrder),
+                                    content: Text(l10n.cancelOrderConfirmation),
                                     actions: [
                                       TextButton(
                                         onPressed: () {
                                           Navigator.pop(context);
                                         },
-                                        child: const Text('No'),
+                                        child: Text(l10n.no),
                                       ),
                                       TextButton(
                                         onPressed: () {
@@ -96,14 +96,14 @@ class OrderDetailsPage extends StatelessWidget {
                                             order.id,
                                           );
                                         },
-                                        child: const Text('Yes, Cancel'),
+                                        child: Text(l10n.yesCancel),
                                       ),
                                     ],
                                   );
                                 }
                             );
                           },
-                          child: Text('Cansel',style: TextStyle(color: Colors.red),),),
+                          child: Text(l10n.cancelOrder,style: TextStyle(color: Colors.red),),),
                     ],
                   ),
                   SizedBox(height: 10.h,),

@@ -121,4 +121,128 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewOrders => 'عرض طلباتك وتتبعها';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get name => 'الاسم';
+
+  @override
+  String get phone => 'رقم الهاتف';
+
+  @override
+  String get address => 'العنوان';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get changeProfilePhoto => 'تغيير صورة الملف الشخصي';
+
+  @override
+  String get profileNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get profilePhoneRequired => 'رقم الهاتف مطلوب';
+
+  @override
+  String get profilePhoneInvalid => 'أدخل رقم هاتف صحيح';
+
+  @override
+  String get profileAddressRequired => 'العنوان مطلوب';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get logoutConfirmation => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get myOrders => 'طلباتي';
+
+  @override
+  String get noOrdersFound => 'لا توجد طلبات';
+
+  @override
+  String get allOrders => 'الكل';
+
+  @override
+  String get pending => 'قيد الانتظار';
+
+  @override
+  String get confirmed => 'تم التأكيد';
+
+  @override
+  String get shipping => 'قيد الشحن';
+
+  @override
+  String get delivered => 'تم التوصيل';
+
+  @override
+  String get cancelled => 'ملغي';
+
+  @override
+  String get unknownStatus => 'غير معروف';
+
+  @override
+  String get order => 'طلب';
+
+  @override
+  String get items => 'منتجات';
+
+  @override
+  String get orderDetails => 'تفاصيل الطلب';
+
+  @override
+  String get cancelOrder => 'إلغاء الطلب';
+
+  @override
+  String get cancelOrderConfirmation =>
+      'هل أنت متأكد أنك تريد إلغاء هذا الطلب؟';
+
+  @override
+  String get no => 'لا';
+
+  @override
+  String get yesCancel => 'نعم، إلغاء';
+
+  @override
+  String get orderPlaced => 'تم إنشاء الطلب';
+
+  @override
+  String get deliveryInfo => 'معلومات التوصيل';
+
+  @override
+  String get orderSummary => 'ملخص الطلب';
+
+  @override
+  String get payment => 'الدفع';
+
+  @override
+  String get cash => 'الدفع عند الاستلام';
+
+  @override
+  String get card => 'بطاقة';
+
+  @override
+  String get paymentPending => 'قيد الانتظار';
+
+  @override
+  String get paymentPaid => 'تم الدفع';
+
+  @override
+  String get paymentFailed => 'فشل الدفع';
+
+  @override
+  String get ordersLoadError => 'حدث خطأ أثناء تحميل الطلبات';
+
+  @override
+  String get cancelOrderError => 'حدث خطأ أثناء إلغاء الطلب';
+
+  @override
+  String get noProductsInCategory => 'لا توجد منتجات في هذا القسم';
 }

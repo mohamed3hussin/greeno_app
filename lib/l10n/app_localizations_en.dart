@@ -121,4 +121,129 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewOrders => 'view your orders and track them';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get changeProfilePhoto => 'Change Profile Photo';
+
+  @override
+  String get profileNameRequired => 'Name is required';
+
+  @override
+  String get profilePhoneRequired => 'Phone number is required';
+
+  @override
+  String get profilePhoneInvalid => 'Enter a valid phone number';
+
+  @override
+  String get profileAddressRequired => 'Address is required';
+
+  @override
+  String get logout => 'Log Out';
+
+  @override
+  String get logoutConfirmation => 'Are you sure you want to log out?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get myOrders => 'My Orders';
+
+  @override
+  String get noOrdersFound => 'No orders found';
+
+  @override
+  String get allOrders => 'All';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get confirmed => 'Confirmed';
+
+  @override
+  String get shipping => 'Shipping';
+
+  @override
+  String get delivered => 'Delivered';
+
+  @override
+  String get cancelled => 'Cancelled';
+
+  @override
+  String get unknownStatus => 'Unknown';
+
+  @override
+  String get order => 'Order';
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get orderDetails => 'Order Details';
+
+  @override
+  String get cancelOrder => 'Cancel Order';
+
+  @override
+  String get cancelOrderConfirmation =>
+      'Are you sure you want to cancel this order?';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get yesCancel => 'Yes, Cancel';
+
+  @override
+  String get orderPlaced => 'Order Placed';
+
+  @override
+  String get deliveryInfo => 'Delivery Info';
+
+  @override
+  String get orderSummary => 'Order Summary';
+
+  @override
+  String get payment => 'Payment';
+
+  @override
+  String get cash => 'Cash on Delivery';
+
+  @override
+  String get card => 'Card';
+
+  @override
+  String get paymentPending => 'Pending';
+
+  @override
+  String get paymentPaid => 'Paid';
+
+  @override
+  String get paymentFailed => 'Failed';
+
+  @override
+  String get ordersLoadError => 'Something went wrong while loading orders';
+
+  @override
+  String get cancelOrderError =>
+      'Something went wrong while cancelling the order';
+
+  @override
+  String get noProductsInCategory => 'No products found in this category';
 }

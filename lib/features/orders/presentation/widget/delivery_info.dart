@@ -4,6 +4,7 @@ import 'package:greeno_app/features/auth/domain/entities/user_entity.dart';
 import 'package:greeno_app/features/checkout/domain/entities/order_entity.dart';
 
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class DeliveryInfo extends StatelessWidget {
   const DeliveryInfo({
@@ -15,10 +16,11 @@ class DeliveryInfo extends StatelessWidget {
   final OrderEntity order;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Delivery info',
+        Text(l10n.deliveryInfo,
           style: AppTextStyles.title.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10.h,),

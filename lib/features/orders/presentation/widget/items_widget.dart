@@ -5,6 +5,7 @@ import 'package:greeno_app/features/checkout/domain/entities/order_entity.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
 
 class ItemsWidget extends StatelessWidget {
   const ItemsWidget({
@@ -14,6 +15,8 @@ class ItemsWidget extends StatelessWidget {
   final CartItemEntity item;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final price = item.product.discountPrice?? item.product.price;
     return Row(
       children: [
@@ -33,7 +36,7 @@ class ItemsWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                item.product.nameEn,
+                isArabic ? item.product.nameAr : item.product.nameEn,
                 style: AppTextStyles.body.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -47,7 +50,7 @@ class ItemsWidget extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w,),
                   Text(
-                    '1 Kg',
+                    l10n.kilo,
                     style: AppTextStyles.hint,
                   ),
                 ],

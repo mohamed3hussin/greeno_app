@@ -4,6 +4,8 @@ import 'package:greeno_app/core/theme/app_text_styles.dart';
 import 'package:greeno_app/features/checkout/domain/entities/order_entity.dart';
 import 'package:greeno_app/features/orders/presentation/widget/items_widget.dart';
 
+import '../../../../l10n/app_localizations.dart';
+
 class ItemSection extends StatelessWidget {
   const ItemSection({
     super.key,
@@ -12,11 +14,12 @@ class ItemSection extends StatelessWidget {
   final OrderEntity order;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       children: [
         Row(
           children: [
-            Text('Items',
+            Text( l10n.items,
               style: AppTextStyles.title.copyWith(fontWeight: FontWeight.w600),
             ),
             SizedBox(width: 16.w,),

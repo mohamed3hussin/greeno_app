@@ -9,14 +9,15 @@ import '../../../../l10n/app_localizations.dart';
 class CategoryItem extends StatelessWidget {
   const CategoryItem({
     super.key,
-    required this.category
+    required this.category,
+    required this.onTap,
   });
   final CategoryEntity category;
-
+  final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){},
+      onTap: onTap,
       child: SizedBox(
         width: 95.w,
         child: Column(

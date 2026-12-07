@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:greeno_app/core/routes/route_names.dart';
 import 'package:greeno_app/features/auth/domain/entities/user_entity.dart';
-
+import '../../../../l10n/app_localizations.dart';
 import '../cubit/orders_cubit.dart';
 import '../cubit/orders_state.dart';
 import '../enums/order_filter.dart';
@@ -19,9 +19,10 @@ class OrderPageView extends StatelessWidget {
   final UserEntity user;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Orders'),
+        title: Text(l10n.myOrders),
       ),
       body: BlocBuilder<OrdersCubit, OrdersState>(
         builder: (context, state) {
@@ -34,7 +35,7 @@ class OrderPageView extends StatelessWidget {
 
           if (state is OrdersErrorState) {
             return Center(
-              child: Text(state.message),
+              child: Text(l10n.ordersLoadError),
             );
           }
 
@@ -62,8 +63,8 @@ class OrderPageView extends StatelessWidget {
                 SizedBox(height: 16.h,),
                 Expanded(
                   child: filteredOrders.isEmpty
-                      ? const Center(
-                    child: Text('No orders found'),
+                      ? Center(
+                    child: Text(l10n.noOrdersFound),
                   )
                       : ListView.separated(
                     padding: EdgeInsets.symmetric(

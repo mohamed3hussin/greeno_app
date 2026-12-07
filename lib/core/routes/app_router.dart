@@ -13,17 +13,24 @@ import 'package:greeno_app/features/cart/presentation/pages/cart_page.dart';
 import 'package:greeno_app/features/checkout/domain/entities/order_entity.dart';
 import 'package:greeno_app/features/checkout/presentation/pages/select_delivery_address_page.dart';
 import 'package:greeno_app/features/home/domain/entities/product_entity.dart';
+import 'package:greeno_app/features/home/presentation/pages/all_categories_page.dart';
 import 'package:greeno_app/features/home/presentation/pages/home_page.dart';
 import 'package:greeno_app/features/home/presentation/pages/product_details_page.dart';
 import 'package:greeno_app/features/navigation/presentation/pages/navigation_page.dart';
 import 'package:greeno_app/features/orders/presentation/pages/order_details_page.dart';
 import 'package:greeno_app/features/orders/presentation/pages/orders_page.dart';
+import 'package:greeno_app/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:greeno_app/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:greeno_app/features/settings/presentation/pages/setting_page.dart';
 
 import '../../features/auth/domain/entities/register_data_entity.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/cart/presentation/cubit/cart_cubit.dart';
 import '../../features/checkout/presentation/pages/checkout_page.dart';
+import '../../features/favorite/presentation/cubit/favorite_cubit.dart';
+import '../../features/favorite/presentation/pages/favorite_page.dart';
+import '../../features/home/domain/entities/category_entity.dart';
+import '../../features/home/presentation/pages/category_products_page.dart';
 import '../../features/orders/presentation/cubit/orders_cubit.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 import '../dependency_injection/injection_container.dart';
@@ -163,6 +170,67 @@ class AppRouter {
             builder: (context,state){
               return SettingPage();
             }
+        ),
+        GoRoute(
+            path: RouteNames.editProfile,
+            builder: (context,state){
+              final user = state.extra as UserEntity;
+              return BlocProvider(
+                  create: (_) => sl<ProfileCubit>(),
+                  child: EditProfilePage(user: user),
+              );
+            }
+        ),
+        GoRoute(
+          path: RouteNames.favorite,
+          builder: (context, state) {
+            return BlocProvider(
+              create: (_) => sl<FavoriteCubit>(),
+              child: const FavoritePage(),
+            );
+          },
+        ),
+        GoRoute(
+          path: RouteNames.categoryProducts,
+          builder: (context, state) {
+            final data = state.extra as Map<String, dynamic>;
+
+            return MultiBlocProvider(
+              providers: [
+                BlocProvider.value(
+                  value: data['favoriteCubit'] as FavoriteCubit,
+                ),
+                BlocProvider.value(
+                  value: data['cartCubit'] as CartCubit,
+                ),
+              ],
+              child: CategoryProductsPage(
+                category: data['category'] as CategoryEntity,
+                products: data['products'] as List<ProductEntity>,
+              ),
+            );
+          },
+        ),
+        GoRoute(
+          path: RouteNames.allCategories,
+          builder: (context, state) {
+            final data = state.extra as Map<String, dynamic>;
+
+            return MultiBlocProvider(
+              providers: [
+                BlocProvider.value(
+                  value: data['favoriteCubit'] as FavoriteCubit,
+                ),
+                BlocProvider.value(
+                  value: data['cartCubit'] as CartCubit,
+                ),
+              ],
+              child: AllCategoriesPage(
+                categories: data['categories'] as List<CategoryEntity>,
+                products: data['products'] as List<ProductEntity>,
+              ),
+            );
+          },
         ),
 
       ],

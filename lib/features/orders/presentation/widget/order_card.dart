@@ -5,6 +5,7 @@ import '../../../../core/assets_date/iconBroken.dart';
 import '../../../../core/constants/order_status.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../checkout/domain/entities/order_entity.dart';
 
 class OrderCard extends StatelessWidget {
@@ -19,6 +20,7 @@ class OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: onTap,
       child: Card(
@@ -37,7 +39,7 @@ class OrderCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Order #${order.id.substring(0, 8)}',
+                      '${l10n.order} #${order.id.substring(0, 8)}',
                       style: AppTextStyles.body.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -63,7 +65,7 @@ class OrderCard extends StatelessWidget {
                   SizedBox(width: 6.w),
 
                   Text(
-                    '${order.items.length} Items',
+                    '${order.items.length} ${l10n.items}',
                     style: AppTextStyles.hint,
                   ),
 
@@ -123,6 +125,7 @@ class _OrderStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final color = _getStatusColor(status);
 
     return Container(
@@ -135,7 +138,7 @@ class _OrderStatusBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Text(
-        _getStatusText(status),
+        _getStatusText(status, l10n),
         style: AppTextStyles.hint.copyWith(
           color: color,
           fontWeight: FontWeight.w600,
@@ -166,25 +169,23 @@ class _OrderStatusBadge extends StatelessWidget {
     }
   }
 
-  String _getStatusText(String status) {
+  String _getStatusText(
+      String status,
+      AppLocalizations l10n,
+      ) {
     switch (status) {
       case OrderStatus.pending:
-        return 'Pending';
-
+        return l10n.pending;
       case OrderStatus.confirmed:
-        return 'Confirmed';
-
+        return l10n.confirmed;
       case OrderStatus.shipping:
-        return 'Shipping';
-
+        return l10n.shipping;
       case OrderStatus.delivered:
-        return 'Delivered';
-
+        return l10n.delivered;
       case OrderStatus.cancelled:
-        return 'Cancelled';
-
+        return l10n.cancelled;
       default:
-        return 'Unknown';
+        return l10n.unknownStatus;
     }
   }
 }

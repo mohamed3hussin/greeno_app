@@ -15,5 +15,9 @@ abstract class RouteNames {
   static const String myOrders = '/my_orders';
   static const String orderDetails = '/order_details';
   static const String setting = '/setting';
+  static const String editProfile = '/edit_profile';
+  static const String favorite = '/favorite';
+  static const String categoryProducts = '/category-products';
+  static const String allCategories = '/all-categories';
 
 }
