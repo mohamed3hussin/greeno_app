@@ -245,4 +245,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noProductsInCategory => 'لا توجد منتجات في هذا القسم';
+
+  @override
+  String get allProducts => 'كل المنتجات';
 }

@@ -19,42 +19,43 @@ class HomeProductSection extends StatelessWidget {
           if (state is! HomeLoaded) {
             return const SizedBox();
           }
-          final products = state.products;
+          final products = state.filteredProducts;
           if(products.isEmpty){
             return const SizedBox();
           }
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    l10n.popularProducts,
-                    style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
-                  ),
-                  TextButton(
-                    onPressed: () {},
-                    child: Text(l10n.seeAll),
-                  ),
-                ],
+              Text(
+                l10n.allProducts,
+                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
               ),
-
+              SizedBox(height: 20.h,),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8.w),
-                child: SizedBox(
-                  height: 295.h,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemBuilder: (context,index) {
-                      final product = products[index];
-                      return ProductItem(product: product,);
-                    },
-                    separatorBuilder: (_, __) => SizedBox(width: 12.w),
-                    itemCount: products.length,
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: products.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12.w,
+                    mainAxisSpacing: 12.h,
+                    childAspectRatio: 0.55,
                   ),
+                  itemBuilder: (context, index) {
+                    final product = products[index];
+                    return ProductItem(product: product);
+                  },
                 ),
               ),
+              if(state.isLoadingMore)
+                Padding(
+                    padding: EdgeInsetsGeometry.symmetric(vertical: 20.h),
+                    child: const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                ),
             ],
           );
         });

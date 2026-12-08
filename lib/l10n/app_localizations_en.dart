@@ -246,4 +246,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noProductsInCategory => 'No products found in this category';
+
+  @override
+  String get allProducts => 'All Products';
 }

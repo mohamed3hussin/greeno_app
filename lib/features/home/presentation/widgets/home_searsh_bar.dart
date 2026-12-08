@@ -8,8 +8,11 @@ import '../../../../l10n/app_localizations.dart';
 import 'home_icon_button.dart';
 
 class HomeSearchBar extends StatelessWidget {
-  const HomeSearchBar({super.key});
-
+  const HomeSearchBar({
+    super.key,
+    required this.onChange,
+  });
+  final ValueChanged<String> onChange;
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -32,7 +35,9 @@ class HomeSearchBar extends StatelessWidget {
 
           Expanded(
             child: TextField(
+              onChanged: onChange,
               cursorColor: AppColors.primary,
+              textInputAction: TextInputAction.done,
               decoration: InputDecoration(
                 hintText: l10n.search,
                 hintStyle: AppTextStyles.body.copyWith(

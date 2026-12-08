@@ -78,5 +78,6 @@
   "paymentFailed": "فشل الدفع",
   "ordersLoadError": "حدث خطأ أثناء تحميل الطلبات",
   "cancelOrderError": "حدث خطأ أثناء إلغاء الطلب",
-  "noProductsInCategory": "لا توجد منتجات في هذا القسم"
+  "noProductsInCategory": "لا توجد منتجات في هذا القسم",
+  "allProducts": "كل المنتجات"
 }

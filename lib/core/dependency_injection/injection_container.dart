@@ -16,6 +16,7 @@ import 'package:greeno_app/features/favorite/data/datasource/favorite_local_data
 import 'package:greeno_app/features/favorite/data/datasource/favorite_local_data_source_impl.dart';
 import 'package:greeno_app/features/favorite/data/models/favorite_item_hive_model.dart';
 import 'package:greeno_app/features/favorite/presentation/cubit/favorite_cubit.dart';
+import 'package:greeno_app/features/home/domain/usecases/search_products_use_case.dart';
 import 'package:greeno_app/features/navigation/presentation/cubit/navigation_cubit.dart';
 import 'package:greeno_app/features/orders/data/datasource/order_remote_data_source.dart';
 import 'package:greeno_app/features/orders/data/datasource/order_remote_data_source_impl.dart';
@@ -173,11 +174,15 @@ Future<void> setupDependencies()async{
       homeRepository: sl(),
     ),
   );
+  sl.registerLazySingleton(
+      ()=> SearchProductsUseCase(),
+  );
   sl.registerFactory(
         () => HomeCubit(
       getCategoriesUseCase: sl(),
       getProductsUseCase: sl(),
       getBannersUseCase: sl(),
+      searchProductsUseCase: sl(),
     ),
   );
   sl.registerFactory(

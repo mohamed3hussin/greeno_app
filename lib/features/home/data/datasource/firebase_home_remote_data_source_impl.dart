@@ -5,6 +5,8 @@ import 'package:greeno_app/features/home/data/models/banner_model.dart';
 import 'package:greeno_app/features/home/data/models/category_model.dart';
 import 'package:greeno_app/features/home/data/models/product_model.dart';
 
+import '../models/product_page_model.dart';
+
 class FirebaseHomeRemoteDataSourceImpl  implements HomeRemoteDataSource{
 
   final FirebaseFirestore firestore;
@@ -30,21 +32,48 @@ class FirebaseHomeRemoteDataSourceImpl  implements HomeRemoteDataSource{
 
   }
 
+
   @override
-  Future<List<ProductModel>> getProducts() async{
-    try{
-      final snapshot = await firestore.collection('products').get();
-      final List<ProductModel> products = snapshot.docs.map(
-              (doc){
-                return ProductModel.fromJson(doc.data(), doc.id);
-              }).toList();
-      return products;
-    }on FirebaseException catch(e){
-      throw ServerException(message: e.message ?? 'Failed to load products');
-    }catch(e){
-      throw const ServerException(message: 'Failed to load products');
+  Future<ProductPageModel> getProducts({
+    required int limit,
+    QueryDocumentSnapshot<Map<String, dynamic>>? lastDocument,
+  }) async {
+    try {
+      Query<Map<String, dynamic>> query = firestore
+          .collection('products')
+          .orderBy('createdAt', descending: true)
+          .limit(limit + 1);
+
+      if (lastDocument != null) {
+        query = query.startAfterDocument(lastDocument);
+      }
+
+      final snapshot = await query.get();
+
+      final hasMore = snapshot.docs.length > limit;
+      final pageDocs = snapshot.docs.take(limit).toList();
+
+      final products = pageDocs
+          .map((doc) => ProductModel.fromJson(doc.data(), doc.id))
+          .toList();
+
+      return ProductPageModel(
+        products: products,
+        lastDocument:
+        pageDocs.isNotEmpty ? pageDocs.last : lastDocument,
+        hasMore: hasMore,
+      );
+    } on FirebaseException catch (e) {
+      throw ServerException(
+        message: e.message ?? 'Failed to load products',
+      );
+    } catch (e) {
+      throw const ServerException(
+        message: 'Failed to load products',
+      );
     }
   }
+
 
   @override
   Future<List<BannerModel>> getBanners() async{

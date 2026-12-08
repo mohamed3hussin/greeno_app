@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:greeno_app/core/theme/app_colors.dart';
+import 'package:greeno_app/core/theme/app_text_styles.dart';
 import 'package:greeno_app/features/home/domain/entities/category_entity.dart';
 import 'package:greeno_app/features/home/domain/entities/product_entity.dart';
 import 'package:greeno_app/features/home/presentation/widgets/product_item.dart';
 
+import '../../../../core/constants/app_images.dart';
 import '../../../../l10n/app_localizations.dart';
 
 class CategoryProductsPage extends StatelessWidget {
@@ -26,7 +29,19 @@ class CategoryProductsPage extends StatelessWidget {
         centerTitle: true,
       ),
       body: products.isEmpty ? Center(
-        child: Text(l10n.noProductsInCategory) ,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(AppImages.category,),
+            Text(
+              l10n.noProductsInCategory,
+              style: AppTextStyles.body.copyWith(
+                fontWeight: FontWeight.w600,
+                color: AppColors.primary
+              ),
+            ),
+          ],
+        ),
       )
           :GridView.builder(
           padding: EdgeInsets.all(16.r),

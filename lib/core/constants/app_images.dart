@@ -9,5 +9,6 @@ abstract class AppImages {
   static const forgot = 'assets/images/forgot_image.png';
   static const email = 'assets/logos/email.svg';
   static const cart = 'assets/images/cart_image.png';
+  static const category = 'assets/images/empty_bag.png';
 
 }

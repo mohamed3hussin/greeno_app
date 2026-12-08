@@ -78,5 +78,6 @@
   "paymentFailed": "Failed",
   "ordersLoadError": "Something went wrong while loading orders",
   "cancelOrderError": "Something went wrong while cancelling the order",
-  "noProductsInCategory": "No products found in this category"
+  "noProductsInCategory": "No products found in this category",
+  "allProducts": "All Products"
 }

@@ -21,17 +21,49 @@ class HomeLoaded extends HomeState {
   final List<ProductEntity> products;
   final List<BannerEntity> banners;
 
+  final String searchQuery;
+  final List<ProductEntity> filteredProducts;
+
+  final bool hasMore;
+  final bool isLoadingMore;
+
   const HomeLoaded({
     required this.categories,
     required this.products,
     required this.banners,
-  });
+    this.searchQuery = '',
+    List<ProductEntity>? filteredProducts,
+    this.hasMore = true,
+    this.isLoadingMore = false,
+  }):filteredProducts = filteredProducts ??products;
+
+  HomeLoaded copyWith({
+    String? searchQuery,
+    List<ProductEntity>? products,
+    List<ProductEntity>? filteredProducts,
+    bool? hasMore,
+    bool? isLoadingMore,
+  }) {
+    return HomeLoaded(
+      categories: categories,
+      products: products ?? this.products,
+      banners: banners,
+      searchQuery: searchQuery ?? this.searchQuery,
+      filteredProducts: filteredProducts ?? this.filteredProducts,
+      hasMore: hasMore ?? this.hasMore,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+    );
+  }
 
   @override
   List<Object?> get props => [
     categories,
     products,
     banners,
+    searchQuery,
+    filteredProducts,
+    hasMore,
+    isLoadingMore,
   ];
 }
 class HomeError extends HomeState {
